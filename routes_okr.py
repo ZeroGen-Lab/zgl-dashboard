@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from auth import login_required, admin_required, is_admin
 from db import get_db_connection
@@ -102,10 +102,14 @@ def okr_page():
             })
     conn.close()
 
+    # 里程碑旗帜“近期”判定阈值：N 天内显示红色，更早褪为灰色（ISO 日期串可直接字典序比较）
+    recent_cut = (datetime.now() - timedelta(days=30)).strftime('%Y-%m-%d')
+
     return render_template('okr.html', page='okr',
                            cycle=dict(cycle) if cycle else None,
                            cycles=cycles, selected_cycle=selected_cycle,
                            objectives=objectives,
+                           recent_cut=recent_cut,
                            current_user=session['user'],
                            is_admin=is_admin())
 
