@@ -23,6 +23,7 @@
     .kr-item.pending-edit { border-left-color: #ffc107; }
     .pending-diff { background: #fff8e1; border-left: 3px solid #ffc107; padding: 6px 10px; margin: 6px 0; border-radius: 4px; font-size: 0.85rem; }
     .milestone { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+    .milestone .bi { font-size: .85em; }
 
     /* Numbering */
     .o-number, .kr-number { color: #0d6efd; font-weight: 600; margin-right: 4px; font-size: 1.0rem; }
@@ -213,7 +214,7 @@
             <div class="my-2">
                 {% for m in kr.milestones %}
                 <div class="milestone">
-                    <i class="bi bi-flag text-secondary"></i>
+                    <i class="bi bi-flag-fill {{ 'text-danger' if m.created_at[:10] >= recent_cut else 'text-secondary' }}"></i>
                     <span class="milestone-date">{{ m.created_at[:10] }}</span>
                     <span>{{ m.description }}</span>
                 </div>
